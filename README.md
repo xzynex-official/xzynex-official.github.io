@@ -1,2 +1,2 @@
-# xzynex-website
-Official xZynex VPN Tunnel website
+# xZynex RC09 — public website workflow
+Upload the `.github/workflows/xzynex-online-check.yml` and `tools/verify-online-publication.py` to the organization website repository root. This package does not contain a configuration group, private signing key, or app source. Use the private project's `tools/online-publish.py` to generate signed `configurations/` files, then commit those public files together. Workflow checks the envelope signatures and encrypted group hash/size. GitHub Pages may publish independently; the RC09 app verifies its separately pinned key. No secret configuration or paid infrastructure is required for this validation workflow. Read the private RC09 setup guide first. Do not upload the app project or private keys.
