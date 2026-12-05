@@ -1,0 +1,52 @@
+name: xZynex Firebase notification
+on:
+  workflow_dispatch:
+    inputs:
+      kind:
+        type: choice
+        required: true
+        options: [configuration, app, announcement]
+      title:
+        type: string
+        required: true
+      message:
+        type: string
+        required: true
+      audience:
+        type: choice
+        required: true
+        options: [all, test]
+      revision:
+        type: string
+        required: true
+        default: '0'
+      validate_only:
+        description: 'Validate Firebase authorization without delivering any notification'
+        type: boolean
+        required: false
+        default: false
+permissions:
+  contents: read
+jobs:
+  notify:
+    if: github.ref == 'refs/heads/main'
+    environment: firebase-publication
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify signed live publication or validate authorization
+        env:
+          EVENT_KIND: ${{ inputs.kind }}
+          EVENT_TITLE: ${{ inputs.title }}
+          EVENT_MESSAGE: ${{ inputs.message }}
+          EVENT_AUDIENCE: ${{ inputs.audience }}
+          EVENT_REVISION: ${{ inputs.revision }}
+          VALIDATE_ONLY: ${{ inputs.validate_only }}
+          FCM_SERVICE_ACCOUNT_JSON: ${{ secrets.FCM_SERVICE_ACCOUNT_JSON }}
+          FCM_PROJECT_ID: ${{ vars.FCM_PROJECT_ID || 'xzynex-d78d7' }}
+          ONLINE_CONFIG_BASE_URL: ${{ vars.ONLINE_CONFIG_BASE_URL || 'https://xzynex-official.github.io/configurations/' }}
+          ONLINE_PUBLIC_KEY_SHA256: ${{ vars.ONLINE_PUBLIC_KEY_SHA256 }}
+        run: python3 tools/xzynex-notify.py
