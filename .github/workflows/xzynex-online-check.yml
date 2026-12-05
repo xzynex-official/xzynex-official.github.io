@@ -1,6 +1,11 @@
 name: Verify xZynex online publication
 on:
   workflow_dispatch:
+  pull_request:
+    paths:
+      - 'configurations/**'
+      - 'tools/verify-online-publication.py'
+      - '.github/workflows/xzynex-online-check.yml'
   push:
     paths:
       - 'configurations/**'
@@ -15,4 +20,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Check signed policy and encrypted group
+        env:
+          ONLINE_PUBLIC_KEY_SHA256: ${{ vars.ONLINE_PUBLIC_KEY_SHA256 }}
         run: python3 tools/verify-online-publication.py configurations
