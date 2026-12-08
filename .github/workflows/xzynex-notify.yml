@@ -5,7 +5,7 @@ on:
       kind:
         type: choice
         required: true
-        options: [configuration, app, announcement]
+        options: [configuration, main-configuration, app, announcement]
       title:
         type: string
         required: true
