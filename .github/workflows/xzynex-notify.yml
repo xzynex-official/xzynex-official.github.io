@@ -15,7 +15,7 @@ on:
       audience:
         type: choice
         required: true
-        options: [all, test]
+        options: [all, test, everyone]
       revision:
         type: string
         required: true
