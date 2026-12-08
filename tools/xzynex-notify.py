@@ -98,7 +98,7 @@ def send(kind,title,message,audience,revision,validate_only=False):
         sig=subprocess.run(['openssl','dgst','-sha256','-sign',str(key)],input=jwt.encode(),check=True,capture_output=True).stdout
     token=post('https://oauth2.googleapis.com/token',urllib.parse.urlencode({'grant_type':'urn:ietf:params:oauth:grant-type:jwt-bearer','assertion':jwt+'.'+b64url(sig)}).encode(),'application/x-www-form-urlencoded')['access_token']
     target={'condition':"'xzynex_public_updates' in topics || 'xzynex_test_updates' in topics"} if audience=='everyone' else {'topic':{'all':'xzynex_public_updates','test':'xzynex_test_updates'}[audience]}
-    body={'validate_only':validate_only,'message':{**target,'data':{'kind':kind,'title':title,'message':message,'revision':str(revision)},'android':{'priority':'normal','ttl':'3600s'}}}
+    body={'validate_only':validate_only,'message':{**target,'data':{'kind':kind,'title':title,'message':message,'revision':str(revision)},'android':{'priority':'high','ttl':'3600s'}}}
     result=post('https://fcm.googleapis.com/v1/projects/'+project+'/messages:send',json.dumps(body).encode(),'application/json',token)
     if not result.get('name'):raise ValueError('FCM did not accept request')
     print('FCM authorization validated; no notification delivered.' if validate_only else 'FCM accepted notification; device delivery is not guaranteed.')
